@@ -127,7 +127,10 @@ gtag('config', 'G-JKX4Q8GJYV');
       <p class="lede">A swirling cosmic rose blooms at the heart of a spiral galaxy. Print it, color it, and let your garden go galactic — plus a second free page, the Galaxy Lotus.</p>
 
       <div class="formcard" id="formcard">
-        <form id="freeForm" novalidate>
+        <form id="freeForm" action="https://docs.google.com/forms/d/e/1FAIpQLSfl4cnbzKBgu5dJq33UyWiJtw8n7EDVpgMOp9Tv8CGoPGjSNg/formResponse" method="POST" target="hidden_iframe" novalidate>
+          <input type="hidden" name="fvv" value="1" />
+          <input type="hidden" name="pageHistory" value="0" />
+          <input type="hidden" name="submissionTimestamp" value="-1" />
           <label for="email">Get your 2 free pages</label>
           <div class="formrow">
             <input type="email" id="email" name="entry.813046796" placeholder="you@example.com" required autocomplete="email" />
@@ -141,9 +144,82 @@ gtag('config', 'G-JKX4Q8GJYV');
           <p>Thanks — your email is in. Download your 2 free printable pages here:</p>
           <p><a class="btn gold" href="free-pages/cosmic-crops-free-sample-pages.pdf" download>⬇ Download your free pages (PDF)</a></p>
           <div class="book-offer">
-            <strong>Loved these pages? The full book has 40 more.</strong>
-            <p style="margin:6px 0 12px">Cosmic Crops Coloring Book Vol. 1: Cosmic Flowers &amp; Plants — 40 cosmic flower pages, $13 on Amazon.</p>
-            <a class="btn" href="https://www.amazon.com/dp/B0HM9CXBP6" target="_blank" rel="noopener">Get the full book — $13 on Amazon</a>
+            <strong>Loved these pages? The flower book has 40 more.</strong>
+            <p style="margin:6px 0 12px">Cosmic Crops 3: Cosmic Flowers and Plants — 40 cosmic flower pages, $13 on Amazon.</p>
+            <a class="btn" href="https://www.amazon.com/dp/B0HL6635VZ" target="_blank" rel="noopener">Get the full book — $13 on Amazon</a>
             <p style="margin:12px 0 0"><a href="bundle.html">Or grab all 20 books in one click — $13 each</a></p>
-          </d
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="images/free-rose-lineart.jpg" alt="Cosmic Rose coloring page — a swirling rose at the heart of a spiral galaxy, black-and-white line art ready to color" width="736" height="1104" />
+    </div>
+  </section>
+
+  <section class="preview">
+    <h2>Your 2 free pages</h2>
+    <p class="sub">Print them, color them, make them yours. Both pages are in the PDF download.</p>
+    <div class="cards">
+      <div class="card">
+        <img src="images/free-rose-lineart.jpg" alt="Cosmic Rose coloring page, blank line art" />
+        <div class="cap"><span class="badge free">Free page 1</span><b>The Cosmic Rose</b><span>A rose blooming at the heart of a spiral galaxy.</span></div>
+      </div>
+      <div class="card">
+        <img src="images/free-lotus-blank.jpg" alt="Galaxy Lotus coloring page, blank line art" />
+        <div class="cap"><span class="badge free">Free page 2</span><b>The Galaxy Lotus</b><span>A lotus floating on a starlit pond, ringed by galaxies.</span></div>
+      </div>
+      <div class="card">
+        <img src="images/free-lotus-colored.jpg" alt="Galaxy Lotus colored example — purple and teal with gold stars" />
+        <div class="cap"><span class="badge">Colored example</span><b>What it can look like</b><span>The Galaxy Lotus, colored in purples, teals and gold.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="step"><div class="n">1</div><b>Enter your email</b>Your pages are free — the email is how we send you more free pages later.</div>
+    <div class="step"><div class="n">2</div><b>Download the PDF</b>Two print-ready pages, letter size, ready for crayons, markers or colored pencils.</div>
+    <div class="step"><div class="n">3</div><b>Color &amp; share</b>Tag @cosmiccrops so we can see your rose — the best ones get featured.</div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Cosmic Crops coloring books by John Dank · <a href="index.html">All 21 books</a> · <a href="bundle.html">20-book bundle</a> · <a href="https://www.amazon.com/stores/John-Dank/author/B0GTPRH7KW" target="_blank" rel="noopener">Books on Amazon</a></div>
+</footer>
+
+<iframe name="hidden_iframe" id="hidden_iframe" style="display:none" title="form submission"></iframe>
+<script>
+(function(){
+  var form = document.getElementById('freeForm');
+  var email = document.getElementById('email');
+  var err = document.getElementById('formError');
+  var btn = document.getElementById('submitBtn');
+  var thanks = document.getElementById('thanks');
+  var submitted = false;
+  var frame = document.getElementById('hidden_iframe');
+  frame.addEventListener('load', function(){
+    if (!submitted) return;
+    form.style.display = 'none';
+    thanks.style.display = 'block';
+    btn.disabled = false;
+    btn.textContent = 'Send my pages';
+  });
+  form.addEventListener('submit', function(ev){
+    var v = email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+      ev.preventDefault();
+      err.style.display = 'block';
+      email.focus();
+      return;
+    }
+    err.style.display = 'none';
+    submitted = true;
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+  });
+})();
+</script>
+</body>
+</html>
+
 ...[truncated 1583 chars]
