@@ -127,18 +127,9 @@ gtag('config', 'G-JKX4Q8GJYV');
       <p class="lede">A swirling cosmic rose blooms at the heart of a spiral galaxy. Print it, color it, and let your garden go galactic — plus a second free page, the Galaxy Lotus.</p>
 
       <div class="formcard" id="formcard">
-        <form id="freeForm" action="https://docs.google.com/forms/d/e/1FAIpQLSfl4cnbzKBgu5dJq33UyWiJtw8n7EDVpgMOp9Tv8CGoPGjSNg/formResponse" method="POST" target="hidden_iframe" novalidate>
-          <input type="hidden" name="fvv" value="1" />
-          <input type="hidden" name="pageHistory" value="0" />
-          <input type="hidden" name="submissionTimestamp" value="-1" />
-          <label for="email">Get your 2 free pages</label>
-          <div class="formrow">
-            <input type="email" id="email" name="entry.813046796" placeholder="you@example.com" required autocomplete="email" />
-            <button class="btn" type="submit" id="submitBtn">Send my pages</button>
-          </div>
-          <p class="fineprint">Your pages download right here after you sign up. Occasional Cosmic Crops news, no spam, unsubscribe anytime.</p>
-          <p class="formerror" id="formError">That email doesn’t look right — check it and try again.</p>
-        </form>
+        <label>Get your 2 free pages</label>
+        <iframe id="signupFrame" src="https://docs.google.com/forms/d/e/1FAIpQLSfl4cnbzKBgu5dJq33UyWiJtw8n7EDVpgMOp9Tv8CGoPGjSNg/viewform?embedded=true" width="100%" height="480" frameborder="0" marginheight="0" marginwidth="0" title="Cosmic Crops free pages signup">Loading…</iframe>
+        <p class="fineprint">Your download appears right here after you sign up. Occasional Cosmic Crops news, no spam, unsubscribe anytime.</p>
         <div class="thanks" id="thanks">
           <h2>Your pages are ready! 🌹</h2>
           <p>Thanks — your email is in. Download your 2 free printable pages here:</p>
@@ -187,35 +178,16 @@ gtag('config', 'G-JKX4Q8GJYV');
   <div class="wrap">Cosmic Crops coloring books by John Dank · <a href="index.html">All 21 books</a> · <a href="bundle.html">20-book bundle</a> · <a href="https://www.amazon.com/stores/John-Dank/author/B0GTPRH7KW" target="_blank" rel="noopener">Books on Amazon</a></div>
 </footer>
 
-<iframe name="hidden_iframe" id="hidden_iframe" style="display:none" title="form submission"></iframe>
 <script>
 (function(){
-  var form = document.getElementById('freeForm');
-  var email = document.getElementById('email');
-  var err = document.getElementById('formError');
-  var btn = document.getElementById('submitBtn');
+  var frame = document.getElementById('signupFrame');
   var thanks = document.getElementById('thanks');
-  var submitted = false;
-  var frame = document.getElementById('hidden_iframe');
+  var loads = 0;
   frame.addEventListener('load', function(){
-    if (!submitted) return;
-    form.style.display = 'none';
+    loads += 1;
+    if (loads < 2) return;
+    frame.style.display = 'none';
     thanks.style.display = 'block';
-    btn.disabled = false;
-    btn.textContent = 'Send my pages';
-  });
-  form.addEventListener('submit', function(ev){
-    var v = email.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
-      ev.preventDefault();
-      err.style.display = 'block';
-      email.focus();
-      return;
-    }
-    err.style.display = 'none';
-    submitted = true;
-    btn.disabled = true;
-    btn.textContent = 'Sending…';
   });
 })();
 </script>
